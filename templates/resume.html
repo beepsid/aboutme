@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% set download = "https://drive.google.com/uc?export=download&id=" ~ site.resume_drive_id %}
+{% block content %}
+<div class="section-container">
+  <div class="container narrow">
+    <div class="section-container-spacer text-center">
+      <h1 class="h2">04 : Resume</h1>
+    </div>
+    <p class="text-right">
+      <a href="{{ download }}" class="btn btn-default" target="_blank" rel="noopener noreferrer"><i class="fa fa-download" aria-hidden="true"></i>&nbsp; Download Resume</a>
+    </p>
+    <iframe class="resume-frame" src="https://drive.google.com/file/d/{{ site.resume_drive_id }}/preview" title="Siddhant Singh Chauhan resume" allowfullscreen></iframe>
+    <div class="skills-section">
+      {% for group in skills %}
+      <h3>{{ group.group }}</h3>
+      <div class="skill-tags-group">
+        {% for item in group["items"] %}<span class="skill-tag">{{ item }}</span>{% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

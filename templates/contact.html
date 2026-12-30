@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="section-container">
+  <div class="container narrow">
+    <div class="section-container-spacer text-center">
+      <h1 class="h2">06 : Contact me</h1>
+    </div>
+    <form id="contact-form" action="{{ site.contact_form }}" method="POST">
+      <div class="row">
+        <div class="col-md-7">
+          <div class="form-group">
+            <input type="text" class="form-control" id="name" name="name" aria-describedby="name-error" data-missing="Please enter your name." placeholder="Name" aria-label="Name" autocomplete="name" required>
+            <p class="field-error" id="name-error"></p>
+          </div>
+          <div class="form-group">
+            <input type="email" class="form-control" id="email" name="email" aria-describedby="email-error" data-missing="Please enter your email so I can reply." data-wrong="That email doesn't look complete. It should look like name@example.com." placeholder="Email" aria-label="Email" autocomplete="email" required>
+            <p class="field-error" id="email-error"></p>
+          </div>
+          <div class="form-group">
+            <input type="text" class="form-control" name="subject" placeholder="Subject" aria-label="Subject">
+          </div>
+          <div class="form-group">
+            <textarea class="form-control" id="message" name="message" aria-describedby="message-error" data-missing="Please write a message before sending." rows="5" placeholder="Enter your message" aria-label="Message" required></textarea>
+            <p class="field-error" id="message-error"></p>
+          </div>
+          <button type="submit" class="btn btn-default btn-lg">Send</button>
+          <p id="form-status" role="status"></p>
+        </div>
+        <div class="col-md-5 address-container">
+          <ul class="list-unstyled">
+            <li><span class="fa-icon"><i class="fa fa-at" aria-hidden="true"></i></span> <a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+            <li><span class="fa-icon"><i class="fa fa-map-marker" aria-hidden="true"></i></span> {{ site.location }}</li>
+          </ul>
+          <h3>Just some familiar social media icons...</h3>
+          {% for link in site.social %}
+          <a href="{{ link.url }}" title="{{ link.name }}" aria-label="{{ link.name }}" class="fa-icon" target="_blank" rel="noopener noreferrer"><i class="fa fa-{{ link.icon }}" aria-hidden="true"></i></a>
+          {% endfor %}
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

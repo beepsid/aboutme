@@ -1,0 +1,33 @@
+{
+  "in_progress": ["Microsoft PL-300: Power BI Data Analyst"],
+  "earned": [
+    {
+      "title": "Meta Database Engineer Professional Certificate",
+      "issuer": "Meta & Coursera", "date": "Sep 2024", "image": "meta.jpeg",
+      "text": "A professional program covering relational databases, advanced data modeling, MySQL, Python for data engineering, and version control, across 8 courses.",
+      "skills": ["Databases", "MySQL", "Advanced Data Modeling", "Python", "Version Control"],
+      "url": "https://www.linkedin.com/in/siddzz/details/certifications/"
+    },
+    {
+      "title": "Deloitte Australia – Data Analytics Job Simulation",
+      "issuer": "Forage & Deloitte Australia", "date": "Jun 2026", "image": "deloitte.png",
+      "text": "Hands-on virtual experience simulating real Deloitte analytics work: data analysis, modeling, visualization, and spreadsheet-driven reporting.",
+      "skills": ["Data Analysis", "Data Modeling", "Data Visualization", "Spreadsheet Skills"],
+      "url": "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_6a32903a0ce116857e63e141_1781702543242_completion_certificate.pdf"
+    },
+    {
+      "title": "Google Cloud Arcade Base Camp",
+      "issuer": "Google Cloud", "date": "Sep 2024", "image": "googlegcp.png",
+      "text": "Foundational Google Cloud skills program covering core GCP services, cloud infrastructure, and hands-on labs.",
+      "skills": ["Google Cloud Platform", "Cloud Computing"],
+      "url": "https://www.skills.google/public_profiles/b8106452-f8de-493c-8517-c567a21d2c88/badges/11269494"
+    },
+    {
+      "title": "Advanced Excel – Dashboards, Power Tools & AI Analysis",
+      "issuer": "SkillCourse", "date": "Jul 2026", "image": "excel.webp",
+      "text": "Comprehensive Excel program covering dashboards, PivotTables, Power Query, VLOOKUP, XLOOKUP, and AI-driven data analysis techniques for real-world business insights.",
+      "skills": ["Excel", "Dashboards", "Power Query", "VLOOKUP", "XLOOKUP", "AI Analysis"],
+      "url": "https://edu.skillcourse.in/view-certificate/SC-SCQ63JB4UV"
+    }
+  ]
+}

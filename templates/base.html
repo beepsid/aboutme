@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  {% if path == "index.html" %}
+  <meta name="google-site-verification" content="{{ site.google_verification }}">
+  {% endif %}
+  {% if path != "404.html" %}
+  <link rel="canonical" href="{{ site.url }}{{ '' if path == 'index.html' else path }}">
+  {% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ site.url }}{{ '' if path == 'index.html' else path }}">
+  <meta property="og:image" content="{{ site.url }}assets/images/og-image.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="{{ root }}assets/images/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="{{ root }}assets/images/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ root }}assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="{{ root }}assets/images/site.webmanifest">
+  <script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.className = "dark"; } catch (e) {}</script>
+  <link href="{{ root }}main.3f6952e4.css" rel="stylesheet">
+  <link href="{{ root }}assets/site.css" rel="stylesheet">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<div id="site-border-left"></div>
+<div id="site-border-right"></div>
+<div id="site-border-top"></div>
+<div id="site-border-bottom"></div>
+
+<header>
+  <nav class="navbar navbar-fixed-top {% block nav_class %}navbar-default{% endblock %}">
+    <div class="container">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar-collapse">
+        <ul class="nav navbar-nav">
+          {% for item in nav %}
+          <li><a href="{{ root }}{{ item.file }}"{% if item.file == active %} class="active"{% endif %}>{{ "%02d"|format(loop.index) }} : {{ item.label }}</a></li>
+          {% endfor %}
+        </ul>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark mode"><i class="fa fa-adjust" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+{% block content %}{% endblock %}
+
+<footer class="footer-container text-center">
+  <div class="container">
+    <p>© Siddzzzz</p>
+  </div>
+</footer>
+
+<script src="{{ root }}main.70a66962.js"></script>
+<script src="{{ root }}assets/site.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "work": [
+    {
+      "role": "Data Analyst",
+      "place": "Amlgo Labs",
+      "dates": "Aug 2026 – Present",
+      "points": [
+        "Built a supplier risk dashboard for a major automotive client, covering fire and finance audits. It replaced manual Excel work and is now in production.",
+        "Working on their MIS dashboard, which brings purchase, spare parts, cost and raw material together.",
+        "Work as a team of two with my manager. I did most of the hands-on work: SQL, Power BI and automation in Python.",
+        "Join client meetings with my manager to gather requirements, then turn them into the data model and reports."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "role": "B.Tech, Computer Science (Artificial Intelligence)",
+      "place": "PSIT, Kanpur",
+      "dates": "2021 – 2025",
+      "points": [
+        "Python, C++, Java, HTML and SQL (my favorite), alongside data structures, computer organization and database systems."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% macro timeline(items) %}
+{% for item in items %}
+<div class="timeline-item">
+  <p class="timeline-dates">{{ item.dates }}</p>
+  <h4>{{ item.role }}</h4>
+  <p class="timeline-place">{{ item.place }}</p>
+  <ul>{% for point in item.points %}<li>{{ point }}</li>{% endfor %}</ul>
+</div>
+{% endfor %}
+{% endmacro %}
+{% block content %}
+<div class="section-container">
+  <div class="container">
+    <div class="section-container-spacer text-center">
+      <h1 class="h2">03 : About Me</h1>
+    </div>
+    <div class="row">
+      <div class="col-md-5 col-md-offset-1 col-md-push-5">
+        <img src="{{ root }}assets/images/profile.webp" class="img-responsive profile-img" width="1080" height="1080" alt="Soft, blurred artwork of a swordsman in a dark robe with a pink flower blooming behind them">
+      </div>
+      <div class="col-md-5 col-md-pull-6">
+        <h3>What is my name? And what is the meaning of it?</h3>
+        <p>Siddhant Singh Chauhan. It means "Rules or Principles".</p>
+        <h3>About me</h3>
+        <p>I'm a Data Analyst at Amlgo Labs with a B.Tech in Artificial Intelligence. I'm drawn to how the right analysis can reshape the way a business thinks and acts. That's what pulled me toward data analytics and business analysis.</p>
+        <p>At work I sit in on client meetings, write the SQL and build the dashboards. Outside work I keep sharpening those skills on my own projects.</p>
+        <h3>Right now</h3>
+        <ul>{% for item in site.now %}<li>{{ item }}</li>{% endfor %}</ul>
+        <h3>My Hobbies</h3>
+        <p>Outside of tech, I stay active with basketball, swimming, and cycling... trekking is next on my list. Music and reading round out the quieter side; I'm usually working through a good book or a well-written article.</p>
+      </div>
+    </div>
+    <div class="row timeline">
+      <div class="col-md-5 col-md-offset-1">
+        <h3>Experience</h3>
+        {{ timeline(experience.work) }}
+      </div>
+      <div class="col-md-5">
+        <h3>Education</h3>
+        {{ timeline(experience.education) }}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

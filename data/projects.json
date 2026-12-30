@@ -1,0 +1,420 @@
+[
+  {
+    "slug": "client-dashboards",
+    "title": "Automotive Client Dashboards",
+    "featured": true,
+    "tile": "Client work",
+    "summary": "Two Power BI dashboards for a major automotive client: supplier risk assessment, now in use, and an MIS for purchase, spare parts, cost and raw material, in progress.",
+    "tags": [
+      "Power BI",
+      "SQL",
+      "Python",
+      "DAX"
+    ],
+    "links": [],
+    "case": {
+      "problem": "The purchase team at a major automotive client ran its reporting by hand in Excel. Supplier audits, deliveries, costs and stock sat in separate files, so there was no single place to see what needed attention.",
+      "parts": [
+        {
+          "title": "Supplier Risk Assessment",
+          "subtitle": "Fire and finance audits in one dashboard",
+          "about": "Shows which suppliers are a risk, which audits are due and what is still open.",
+          "areas": [
+            {
+              "name": "Fire",
+              "text": "Fire safety audits from plan to re-audit: compliance status, open points and how long each supplier needs to fix them."
+            },
+            {
+              "name": "Finance",
+              "text": "Financial health of each supplier: score, risk category, trends, industry benchmarks, and whether a second source exists."
+            }
+          ],
+          "work": [
+            "Built a Python pipeline that reads the Excel audit files every day, checks them, loads them into SQL Server and archives each one.",
+            "Designed the Power BI report so a click on any number leads to the suppliers behind it, then to one supplier's full audit history.",
+            "Made two small tools for the team: one downloads audit forms already filled in, the other corrects data with a change log and undo."
+          ],
+          "status": "Delivered and in use by the client."
+        },
+        {
+          "title": "Management Information System (MIS)",
+          "subtitle": "Four areas in one dashboard",
+          "about": "Will give managers one view across the purchase function, with a click through to the detail.",
+          "areas": [
+            {
+              "name": "Purchase",
+              "text": "Supplier delivery against schedule, and who owns the pending items."
+            },
+            {
+              "name": "Spare parts (SPD)",
+              "text": "Quantity received against the monthly schedule, and old back orders."
+            },
+            {
+              "name": "Cost",
+              "text": "Budget against actual, and savings against target."
+            },
+            {
+              "name": "Raw material",
+              "text": "Daily stock, receipts against issues, and days of stock left."
+            }
+          ],
+          "work": [
+            "Studied the client's Excel files and designed a data model that stores each fact once, so totals always agree.",
+            "Moved heavy calculations into SQL to keep the Power BI pages quick.",
+            "Designed standard input templates, so the same data arrives in the same shape every time."
+          ],
+          "status": "In progress. We are building it now."
+        }
+      ],
+      "approach_title": "How we worked",
+      "approach": [
+        "Met the business side together with my manager to learn which questions each dashboard had to answer.",
+        "It was a team of two. I did most of the hands-on work: SQL, Python and Power BI."
+      ],
+      "note": "The client's name, data and screenshots are left out for confidentiality."
+    }
+  },
+  {
+    "slug": "flavia",
+    "title": "Flavia",
+    "featured": true,
+    "image": "flavia.webp",
+    "summary": "An Android app for couples: shared memories, photo snaps on the home screen, live games and a pixel cat to raise together.",
+    "tags": [
+      "React Native",
+      "JavaScript",
+      "SQL",
+      "Cloudflare"
+    ],
+    "links": [
+      {
+        "label": "Watch the film",
+        "url": "https://youtu.be/0WixmgDwAY4"
+      }
+    ],
+    "case": {
+      "problem": "Couples end up spread across many apps: one for photos, one for games, one for countdowns. I looked at what people like and dislike in the existing ones. Paywalled basics, surprise charges and broken sync came up again and again.",
+      "approach": [
+        "Built the Android app in React Native and Expo, with a Cloudflare server, SQL database and photo storage behind it.",
+        "Made it work offline first: changes save on the phone, then sync once there is internet.",
+        "Built twelve live games for two, where the server checks every move.",
+        "Kept sensitive things private: the period calendar is encrypted on the server and shared only if its owner says yes.",
+        "Attacked my own test server to look for weaknesses, then fixed the 13 I found."
+      ],
+      "screens": [
+        {
+          "image": "flavia-home.webp",
+          "alt": "Flavia home screen with a greeting and a thinking of you button"
+        },
+        {
+          "image": "flavia-games.webp",
+          "alt": "Grid of live games for two, each with a pixel animal"
+        },
+        {
+          "image": "flavia-us.webp",
+          "alt": "Us page with a question of the day, a shared cat and countdowns"
+        },
+        {
+          "image": "flavia-days.webp",
+          "alt": "Mood check-in and a days together counter"
+        }
+      ],
+      "findings": [
+        "One private space for photos, places, letters, games, reminders and a daily question.",
+        "81 automated server tests cover accounts, syncing, games, payments and privacy.",
+        "It is in testing now and coming to Google Play."
+      ],
+      "result_title": "Where it is now",
+      "note": "The screenshots use made-up people. Flavia is for adults, 18 and over."
+    }
+  },
+  {
+    "slug": "sql-notes",
+    "title": "sql.notes",
+    "image": "sqlnotes.webp",
+    "repo": "sql.com",
+    "summary": "Learn SQL in 37 short topics and 77 practice problems. Every example runs on real Postgres in your browser.",
+    "tags": [
+      "SQL",
+      "PostgreSQL",
+      "JavaScript",
+      "Next.js"
+    ],
+    "links": [
+      {
+        "label": "Open the site",
+        "url": "https://sqlnote.pages.dev"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/beepsid/sql.com"
+      }
+    ],
+    "featured": true,
+    "case": {
+      "problem": "Most SQL tutorials make you install a database first, or only let you read. I wanted a place where a beginner can run real queries from the first minute.",
+      "approach": [
+        "Wrote 37 topics, from a first SELECT to window functions, indexes and query plans.",
+        "Ran real Postgres inside the browser with PGlite, so there is nothing to install and nothing to break.",
+        "Added 77 practice problems with hints, automatic checking and explanations.",
+        "Rewrote database errors in plain English, with a switch to see the original Postgres message."
+      ],
+      "findings": [
+        "It is live and free for anyone to use.",
+        "Each visitor runs their own database in their browser, so there is no server to pay for or slow down."
+      ],
+      "result_title": "The result"
+    }
+  },
+  {
+    "slug": "olist",
+    "title": "Olist E-Commerce Analytics",
+    "image": "olist-dashboard.png",
+    "repo": "olist",
+    "summary": "End-to-end pipeline on 100k real Brazilian orders: star schema, 20+ DAX measures, and a 5-page Power BI dashboard.",
+    "tags": [
+      "Power BI",
+      "DAX",
+      "Power Query",
+      "Python"
+    ],
+    "links": [
+      {
+        "label": "Live dashboard",
+        "url": "https://beepsid.github.io/olist/dashboard.html"
+      },
+      {
+        "label": "Project page",
+        "url": "https://beepsid.github.io/olist/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/beepsid/olist"
+      }
+    ],
+    "case": {
+      "problem": "Olist is a Brazilian marketplace. Its public data covers about 100,000 orders from 2016 to 2018 across 9 separate files. What makes customers unhappy, and where should the business look first?",
+      "approach": [
+        "Audited all 9 files in Python, then cleaned them in Power Query. Every issue and decision is written down in the repo.",
+        "Fixed zip codes that had lost their leading zero, which would have broken location joins without any error.",
+        "Modeled the data as a star schema, with separate customer and seller location tables.",
+        "Wrote 20+ DAX measures for revenue, delivery performance and time comparisons."
+      ],
+      "chart": {
+        "title": "Average review score by delivery timing (out of 5)",
+        "max": 5,
+        "bars": [
+          {
+            "label": "Late",
+            "value": 2.27
+          },
+          {
+            "label": "0–3 days early",
+            "value": 4.11
+          },
+          {
+            "label": "4–10 days early",
+            "value": 4.26
+          },
+          {
+            "label": "11+ days early",
+            "value": 4.32
+          }
+        ]
+      },
+      "findings": [
+        "Late delivery is what hurts reviews. Late orders average 2.27 out of 5; orders that arrive on time or early score above 4.",
+        "Only 6.8% of delivered orders were late, so the damage comes from a small group.",
+        "Supply is more concentrated than demand: São Paulo has 60% of sellers but 42% of orders.",
+        "Credit cards carry 78% of payment value, and 10 installments is far more common than 9.",
+        "November 2017 was the best month, with about R$1.0M in item sales."
+      ],
+      "recommendations": [
+        "Put delivery reliability first: warn customers early when an order is likely to miss its date.",
+        "Recruit sellers outside São Paulo to shorten long routes.",
+        "Plan stock and carrier capacity ahead of the November peak."
+      ]
+    }
+  },
+  {
+    "slug": "bpo-call-center",
+    "title": "BPO Call Center Analytics",
+    "image": "bpo-dashboard.png",
+    "repo": "bpo-routing-simulator",
+    "summary": "Data pipeline with 50k synthetic records, MySQL KPI queries, anomaly detection, and a Power BI dashboard.",
+    "tags": [
+      "Python",
+      "SQL",
+      "MySQL",
+      "Power BI"
+    ],
+    "links": [
+      {
+        "label": "Live dashboard",
+        "url": "https://beepsid.github.io/bpo-routing-simulator/dashboard.html"
+      },
+      {
+        "label": "Project page",
+        "url": "https://beepsid.github.io/bpo-routing-simulator/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/beepsid/bpo-routing-simulator"
+      }
+    ],
+    "case": {
+      "problem": "Call center averages can hide a bad week in a single team. Could a reporting pipeline catch a sudden jump in dropped calls and point to where it happened?",
+      "approach": [
+        "Generated 50,000 synthetic calls over 90 days in Python, with a 7-day Tech Support failure planted on purpose.",
+        "Loaded them into a normalized MySQL schema: calls, agents and categories.",
+        "Wrote 17 KPI queries covering handling time, first call resolution, service levels and queue waits.",
+        "Flagged unusual weeks with a z-score check in Python and a rolling average in SQL."
+      ],
+      "chart": {
+        "title": "Tech Support drop rate by week (%)",
+        "max": 35,
+        "bars": [
+          {
+            "label": "Week 1",
+            "value": 8.7
+          },
+          {
+            "label": "Week 2",
+            "value": 5.4
+          },
+          {
+            "label": "Week 3",
+            "value": 5.2
+          },
+          {
+            "label": "Week 4",
+            "value": 3.6
+          },
+          {
+            "label": "Week 5",
+            "value": 4.3
+          },
+          {
+            "label": "Week 6",
+            "value": 4.1
+          },
+          {
+            "label": "Week 7",
+            "value": 16.8
+          },
+          {
+            "label": "Week 8",
+            "value": 31.7
+          },
+          {
+            "label": "Week 9",
+            "value": 5.5
+          },
+          {
+            "label": "Week 10",
+            "value": 4.4
+          },
+          {
+            "label": "Week 11",
+            "value": 4.4
+          },
+          {
+            "label": "Week 12",
+            "value": 5.1
+          },
+          {
+            "label": "Week 13",
+            "value": 4.7
+          },
+          {
+            "label": "Week 14",
+            "value": 4.9
+          }
+        ]
+      },
+      "code": {
+        "title": "Rolling 3-week drop rate (MySQL)",
+        "text": "SELECT\n    week,\n    drop_rate,\n    AVG(drop_rate) OVER (\n        ORDER BY week\n        ROWS BETWEEN 2 PRECEDING AND CURRENT ROW\n    ) AS rolling_avg\nFROM (\n    SELECT\n        DATE_FORMAT(call_timestamp, '%Y-%u') AS week,\n        SUM(CASE WHEN resolution_status = 'Dropped'\n                 THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS drop_rate\n    FROM call_center_logs\n    WHERE issue_category = 'Tech Support'\n    GROUP BY week\n) t;"
+      },
+      "findings": [
+        "The planted failure stands out clearly: Tech Support drops reached 31.7% in the worst week, against roughly 4–5% in a normal one.",
+        "Over the full period Tech Support still averages 7.8%, which looks mild. The weekly view is what exposes the problem.",
+        "Every other category stayed near 5%, so the issue was isolated to one team."
+      ],
+      "recommendations": [
+        "Track drop rate weekly by category, not as one overall number.",
+        "Send an alert when a week moves more than two standard deviations from normal."
+      ],
+      "note": "This project uses synthetic data. The failure was planted to test whether the pipeline would find it."
+    }
+  },
+  {
+    "slug": "volatility-safe-haven",
+    "title": "Volatility & Safe-Haven Engine",
+    "image": "vol-dashboard.png",
+    "repo": "Volatility-safe-haven-correlation-engine",
+    "summary": "Does gold protect you when the Nifty 50 falls? A financial pipeline tests it on almost 5 years of daily data.",
+    "tags": [
+      "Python",
+      "SQL",
+      "PostgreSQL",
+      "Power BI"
+    ],
+    "links": [
+      {
+        "label": "Live dashboard",
+        "url": "https://beepsid.github.io/Volatility-safe-haven-correlation-engine/dashboard.html"
+      },
+      {
+        "label": "Project page",
+        "url": "https://beepsid.github.io/Volatility-safe-haven-correlation-engine/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/beepsid/Volatility-safe-haven-correlation-engine"
+      }
+    ],
+    "case": {
+      "problem": "Gold is often called a safe haven. When the Nifty 50 drops 1.5% or more in a day, does gold actually hold its value?",
+      "approach": [
+        "Pulled daily Nifty 50 and Gold ETF prices from June 2021 to April 2026 with the yfinance API.",
+        "Built features in Python: daily returns, 30-day volatility, RSI and a crash-day flag.",
+        "Used SQL window functions for 50 and 200-day moving averages.",
+        "Compared gold on crash days and normal days in Power BI."
+      ],
+      "demo": "crash",
+      "code": {
+        "title": "Gold on crash days, by week (PostgreSQL)",
+        "text": "CREATE VIEW vw_gold_return_during_crash AS\nSELECT\n    date_trunc('week', trade_date) AS week,\n    AVG(gold_return) AS gold_return_on_crash,\n    COUNT(*) AS crash_days\nFROM market_data\nWHERE high_vol_flag = TRUE\nGROUP BY week\nORDER BY week;"
+      },
+      "findings": [
+        "Gold cushioned the falls but did not rise through them. Across 47 crash days the Nifty lost 2.16% on average, and gold lost 0.22%.",
+        "Gold did better than the Nifty on 44 of those 47 days.",
+        "Gold was flat or up on only 22 of the 47, so it is not a reliable same-day hedge.",
+        "Daily returns are almost uncorrelated, both overall (0.06) and on crash days (-0.03)."
+      ],
+      "recommendations": [
+        "Think of gold as a way to spread risk, not as insurance that pays out on bad days.",
+        "Test longer windows next, since a one-day view can miss slower moves into gold."
+      ],
+      "note": "This is a data project, not investment advice."
+    }
+  },
+  {
+    "slug": "hide-me-cam",
+    "title": "Hide Me Cam",
+    "tile": "Hide Me Cam",
+    "repo": "hidemecamera",
+    "summary": "A virtual webcam that makes you vanish when you wiggle your fingers. Works in Zoom, Meet, Discord and more.",
+    "tags": [
+      "Python",
+      "Computer Vision"
+    ],
+    "links": [
+      {
+        "label": "Code",
+        "url": "https://github.com/beepsid/hidemecamera"
+      }
+    ]
+  }
+]

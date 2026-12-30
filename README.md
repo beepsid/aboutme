@@ -1,34 +1,26 @@
 # Siddhant Singh Chauhan — Portfolio
 
-Personal portfolio site for **Siddhant Singh Chauhan**, a B.Tech (AI) graduate and aspiring Data Analyst based in Kanpur, India.
+Personal portfolio site for **Siddhant Singh Chauhan**, a Data Analyst at Amlgo Labs based in Kanpur, India.
 
 🌐 **Live site:** [beepsid.github.io/aboutme](https://beepsid.github.io/aboutme/)
 
 ---
 
-## Pages
+## Editing the site
 
-| Route | Description |
+The pages are generated. Content lives in `data/`, so most changes are one edit there:
+
+| To change | Edit |
 |---|---|
-| `index.html` | Hero landing page |
-| `works.html` | Featured projects |
-| `about.html` | Background, hobbies, academics |
-| `resume.html` | Embedded resume PDF, skills breakdown |
-| `certificates.html` | Professional certifications |
-| `contact.html` | Contact form (Formspree) + social links |
+| Projects and case studies | `data/projects.json` |
+| Job and education | `data/experience.json` |
+| Certificates | `data/certificates.json` |
+| Skills | `data/skills.json` |
+| Home text, "right now" list, links, resume file | `data/site.json` |
 
----
+Images go in `assets/images/`. A project with a `case` section gets its own page under `works/`; a project without one links straight to its first link.
 
-## Projects featured
-
-**BPO Call Center Analytics** — Python · MySQL · SQL · Power BI  
-End-to-end ETL pipeline over 50,000+ synthetic call records with KPI dashboards and anomaly detection.
-
-**Olist E-Commerce Analytics** — Power BI · Power Query · DAX · Star Schema  
-End-to-end pipeline on 100k real Brazilian e-commerce orders — data cleaning, star schema modeling, 20+ DAX measures, and a 5-page Power BI dashboard.
-
-**Market Volatility & Safe-Haven Correlation Engine** — Python · PostgreSQL · SQL · Power BI  
-Financial pipeline analyzing Nifty 50 vs Gold ETF correlation during market stress periods using yfinance API and SQL window functions.
+Pushing to `main` builds and deploys the site. It also rebuilds daily to refresh the "Latest on GitHub" section, which lists public repos that have a description on GitHub or a summary in `projects.json`.
 
 ---
 
@@ -37,6 +29,8 @@ Financial pipeline analyzing Nifty 50 vs Gold ETF correlation during market stre
 - Meta Database Engineer Professional Certificate — Meta & Coursera (Sep 2024)
 - Deloitte Australia Data Analytics Job Simulation — Forage (Jun 2026)
 - Google Cloud Arcade Base Camp — Google Cloud (Sep 2024)
+- Advanced Excel: Dashboards, Power Tools & AI Analysis — SkillCourse (Jul 2026)
+- Microsoft PL-300: Power BI Data Analyst — in progress
 
 ---
 
@@ -49,7 +43,7 @@ Financial pipeline analyzing Nifty 50 vs Gold ETF correlation during market stre
 | Analytics | ETL Pipelines, EDA, KPI Reporting, Anomaly Detection |
 | BI & Reporting | Power BI, Tableau, Looker Studio, Excel |
 | Dev tools | Git, GitHub, Jupyter Notebook |
-| Site | HTML, Bootstrap 3, CSS, Vanilla JS |
+| Site | Python + Jinja2 generator, Bootstrap 3, CSS, vanilla JS |
 | Hosting | GitHub Pages |
 | Contact form | Formspree |
 
@@ -59,35 +53,27 @@ Financial pipeline analyzing Nifty 50 vs Gold ETF correlation during market stre
 
 ```
 aboutme/
-├── index.html
-├── about.html
-├── works.html
-├── resume.html
-├── certificates.html
-├── contact.html
-├── work-bpo.html          # BPO project detail page
-├── work-volatility.html   # Volatility project detail page
-├── assets/
-│   └── images/            # All images, icons, favicons, webmanifest
-├── main.3f6952e4.css      # Compiled stylesheet (Bootstrap 3 + custom)
-└── main.70a66962.js       # Compiled JS (jQuery, Typed.js, Bootstrap)
+├── data/                  # Site content (JSON)
+├── templates/             # Page layouts (Jinja2)
+├── assets/                # Images, site.css, site.js
+├── build.py               # Generates _site/
+├── main.3f6952e4.css      # Base theme (Bootstrap 3)
+└── main.70a66962.js       # Base scripts (jQuery, Typed.js, Bootstrap)
 ```
 
 ---
 
 ## Local development
 
-No build step required — plain HTML/CSS/JS.
-
 ```bash
-# Clone
 git clone https://github.com/beepsid/aboutme.git
 cd aboutme
-
-# Open in browser
-# Just open index.html directly, or use a local server:
-npx serve .
+pip install jinja2
+python build.py
+python -m http.server -d _site
 ```
+
+Then open http://localhost:8000.
 
 ---
 

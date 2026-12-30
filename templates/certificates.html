@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="section-container">
+  <div class="container">
+    <div class="section-container-spacer text-center">
+      <h1 class="h2">05 : Certificates</h1>
+      <p>Certifications across databases, analytics, cloud and Excel.</p>
+      {% if certificates.in_progress %}
+      <p><strong>In progress:</strong> {{ certificates.in_progress|join(", ") }}</p>
+      {% endif %}
+    </div>
+    <div class="project-grid">
+      {% for cert in certificates.earned %}
+      <div class="project-card">
+        <a href="{{ cert.url }}" class="black-image-project-hover" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+          <img src="{{ root }}assets/images/{{ cert.image }}" alt="" class="card-img" loading="lazy">
+        </a>
+        <div class="card-container card-container-lg">
+          <h4>{{ "%03d"|format(loop.index) }}/{{ "%03d"|format(loop.length) }}</h4>
+          <p class="cert-issuer">{{ cert.issuer }} · {{ cert.date }}</p>
+          <h3>{{ cert.title }}</h3>
+          <p>{{ cert.text }}</p>
+          <p><small><strong>{{ cert.skills|join(" · ") }}</strong></small></p>
+          <a href="{{ cert.url }}" class="btn btn-default" target="_blank" rel="noopener noreferrer">Verify<span class="sr-only">: {{ cert.title }}</span></a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

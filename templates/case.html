@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+{% set case = project.case %}
+<div class="section-container">
+  <article class="container case">
+    <p><a href="{{ root }}works.html">&larr; All works</a></p>
+    <h1>{{ project.title }}</h1>
+    <p class="case-summary">{{ project.summary }}</p>
+    <div class="skill-tags-group">
+      {% for tag in project.tags %}<span class="skill-tag">{{ tag }}</span>{% endfor %}
+    </div>
+    {% if project.links %}
+    <p class="case-links">
+      {% for link in project.links %}
+      <a href="{{ link.url }}" class="btn btn-default" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+      {% endfor %}
+    </p>
+    {% endif %}
+    {% if project.image is defined %}
+    <img src="{{ root }}assets/images/{{ project.image }}" alt="{{ project.title }}" class="case-img">
+    {% endif %}
+
+    <h3>The problem</h3>
+    <p>{{ case.problem }}</p>
+
+    {% if case.parts is defined %}
+    {% for part in case.parts %}
+    <section class="part">
+      <h2>{{ part.title }}</h2>
+      <p><strong>{{ part.subtitle }}</strong></p>
+      <p>{{ part.about }}</p>
+      <dl class="areas">
+        {% for area in part.areas %}
+        <div><dt>{{ area.name }}</dt><dd>{{ area.text }}</dd></div>
+        {% endfor %}
+      </dl>
+      <h4>What I did</h4>
+      <ul>{% for item in part.work %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% if part.status is defined %}<p><strong>Status:</strong> {{ part.status }}</p>{% endif %}
+    </section>
+    {% endfor %}
+    {% endif %}
+
+    <h3>{{ case.approach_title|default("What I did") }}</h3>
+    <ul>{% for item in case.approach %}<li>{{ item }}</li>{% endfor %}</ul>
+
+    {% if case.screens is defined %}
+    <div class="screens">
+      {% for screen in case.screens %}
+      <img src="{{ root }}assets/images/{{ screen.image }}" alt="{{ screen.alt }}" width="540" height="960" loading="lazy">
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if case.code is defined %}
+    <h4>{{ case.code.title }}</h4>
+    <pre tabindex="0"><code>{{ case.code.text }}</code></pre>
+    {% endif %}
+
+    {% if case.findings is defined %}
+    <h3>{{ case.result_title|default("What I found") }}</h3>
+    <ul>{% for item in case.findings %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% endif %}
+
+    {% if case.chart is defined %}
+    <figure class="bars">
+      <figcaption>{{ case.chart.title }}</figcaption>
+      {% for bar in case.chart.bars %}
+      <div class="bar-row">
+        <span class="bar-label">{{ bar.label }}</span>
+        <span class="bar-track"><span class="bar-fill" style="width: {{ (100 * bar.value / case.chart.max)|round(1) }}%"></span></span>
+        <span class="bar-value">{{ bar.value }}</span>
+      </div>
+      {% endfor %}
+    </figure>
+    {% endif %}
+
+    {% if demo %}
+    <section class="demo" id="crash-demo" hidden>
+      <h3>Try it yourself</h3>
+      <p>Choose how big a fall counts as a crash day, and see what gold did on those days.</p>
+      <label for="crash-threshold">Nifty 50 fell by at least <output id="crash-value" for="crash-threshold">1.5%</output></label>
+      <input type="range" id="crash-threshold" min="0.5" max="3" step="0.1" value="1.5">
+      <dl class="demo-stats" aria-live="polite">
+        <div><dt>Crash days</dt><dd id="crash-days"></dd></div>
+        <div><dt>Nifty average</dt><dd id="crash-nifty"></dd></div>
+        <div><dt>Gold average</dt><dd id="crash-gold"></dd></div>
+        <div><dt>Gold beat Nifty</dt><dd id="crash-beat"></dd></div>
+      </dl>
+      <svg id="crash-plot" viewBox="0 0 640 360" role="img" aria-label="Scatter plot of daily gold returns against daily Nifty 50 returns, with crash days highlighted"></svg>
+      <p class="muted">Each dot is one trading day. Solid dots are crash days.</p>
+      <script type="application/json" id="crash-data">{{ demo|tojson }}</script>
+    </section>
+    {% endif %}
+
+    {% if case.recommendations is defined %}
+    <h3>What I'd recommend</h3>
+    <ul>{% for item in case.recommendations %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if case.note is defined %}
+    <p class="muted">{{ case.note }}</p>
+    {% endif %}
+  </article>
+</div>
+{% endblock %}

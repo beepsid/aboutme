@@ -1,0 +1,8 @@
+[
+  { "group": "Languages", "items": ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn", "SQL", "DAX"] },
+  { "group": "Business Analysis", "items": ["Requirements Gathering", "Stakeholder Meetings", "KPI Definition", "Reporting Automation"] },
+  { "group": "Cloud & Databases", "items": ["GCP", "BigQuery", "Cloud Storage", "SQL Server", "MySQL", "PostgreSQL", "SQL Window Functions", "Stored Procedures", "Query Optimization", "Relational Schema Design"] },
+  { "group": "Analytics", "items": ["ETL Pipeline Design", "Data Analysis", "Data Visualization", "EDA", "Data Cleaning & Wrangling", "Statistical Analysis", "KPI Reporting", "Anomaly Detection", "Trend Analysis", "Financial Feature Engineering"] },
+  { "group": "BI & Reporting", "items": ["Power BI", "KPI Cards", "Tableau", "Looker Studio", "Excel", "Pivot Tables", "VLOOKUP", "Power Query", "Conditional Formatting"] },
+  { "group": "Tools", "items": ["Jupyter Notebook", "Git", "GitHub", "yfinance API", "Google Sheets API"] }
+]

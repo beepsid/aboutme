@@ -1,0 +1,20 @@
+{% macro card(project, number, total, root) %}
+{% set has_case = "case" in project %}
+{% set href = root ~ "works/" ~ project.slug ~ ".html" if has_case else project.links[0].url %}
+<div class="project-card" data-tags="{{ project.tags|join('|') }}">
+  <a href="{{ href }}" class="black-image-project-hover" tabindex="-1" aria-hidden="true"{% if not has_case %} target="_blank" rel="noopener noreferrer"{% endif %}>
+    {% if project.image is defined %}
+    <img src="{{ root }}assets/images/{{ project.image }}" alt="" class="card-img" loading="lazy">
+    {% else %}
+    <span class="card-img card-tile">{{ project.tile }}</span>
+    {% endif %}
+  </a>
+  <div class="card-container card-container-lg">
+    <h4>{{ "%03d"|format(number) }}/{{ "%03d"|format(total) }}</h4>
+    <h3>{{ project.title }}</h3>
+    <p>{{ project.summary }}</p>
+    <p><small><strong>{{ project.tags|join(" · ") }}</strong></small></p>
+    <a href="{{ href }}" class="btn btn-default"{% if not has_case %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ "Case study" if has_case else project.links[0].label }}<span class="sr-only">: {{ project.title }}</span></a>
+  </div>
+</div>
+{% endmacro %}

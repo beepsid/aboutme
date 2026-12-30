@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_card.html" import card %}
+{% block content %}
+<div class="section-container">
+  <div class="container">
+    <div class="section-container-spacer text-center">
+      <h1 class="h2">02 : Works</h1>
+      <p>Client work, products I've built, and analytics projects.</p>
+    </div>
+    <div class="filters text-center" id="filters" hidden>
+      <button type="button" class="filter" data-tag="" aria-pressed="true">All</button>
+      {% for tag in tags %}
+      <button type="button" class="filter" data-tag="{{ tag }}" aria-pressed="false">{{ tag }}</button>
+      {% endfor %}
+    </div>
+    <div class="project-grid">
+      {% for project in projects %}
+      {{ card(project, loop.index, projects|length, root) }}
+      {% endfor %}
+    </div>
+
+    {% if activity %}
+    <div class="section-heading text-center"><h2>Latest on GitHub</h2></div>
+    <ul class="activity list-unstyled">
+      {% for repo in activity %}
+      <li>
+        <a href="{{ repo.url }}" target="_blank" rel="noopener noreferrer">{{ repo.name }}</a>
+        <span class="activity-meta">{% if repo.language %}{{ repo.language }} · {% endif %}{{ repo.date }}</span>
+        <p>{{ repo.text }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "_card.html" import card %}
+{% block body_class %}minimal home{% endblock %}
+{% block nav_class %}navbar-inverse{% endblock %}
+{% block content %}
+<div class="hero-full-container background-image-container white-text-container" style="background-image: url('{{ root }}assets/images/space.jpg')">
+  <div class="container">
+    <div class="hero-full-wrapper">
+      <div class="text-content">
+        <h1>Hola Amigo,<br>
+          <span id="typed-strings">
+            {% for line in site.typed %}
+            <span>{{ line }}</span>
+            {% endfor %}
+          </span>
+          <span id="typed"></span>
+        </h1>
+        <p class="hero-tagline">{{ site.tagline }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-container">
+  <div class="container">
+    <div class="intro text-center">
+      <p>{{ site.intro }}</p>
+      <a href="{{ root }}resume.html" class="btn btn-default">Resume</a>
+      <a href="{{ root }}contact.html" class="btn btn-default">Get in touch</a>
+    </div>
+
+    <div class="section-heading text-center"><h2>Featured work</h2></div>
+    <div class="project-grid project-grid-3">
+      {% set featured = projects|selectattr("featured", "defined")|list %}
+      {% for project in featured %}
+      {{ card(project, loop.index, featured|length, root) }}
+      {% endfor %}
+    </div>
+    <p class="text-center"><a href="{{ root }}works.html" class="btn btn-default">All works</a></p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () { type(); movingBackgroundImage(); });
+</script>
+{% endblock %}

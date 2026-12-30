@@ -21,7 +21,8 @@
     "hide": ["movieanywhere"]
   },
   "social": [
-    { "name": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/_sidzz_xx/" },
+    { "name": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/fwtsid/" },
+    { "name": "YouTube", "icon": "youtube-play", "url": "https://www.youtube.com/@dangozushi" },
     { "name": "LinkedIn", "icon": "linkedin", "url": "https://linkedin.com/in/siddzz" },
     { "name": "GitHub", "icon": "github", "url": "https://github.com/beepsid" }
   ]

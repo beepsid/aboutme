@@ -80,5 +80,5 @@ Then open http://localhost:8000.
 ## Contact
 
 - Email: siddhantsinghchauhan1@gmail.com
-- LinkedIn: [linkedin.com/in/siddzz](https://linkedin.com/in/siddzz)
+- LinkedIn: [linkedin.com/in/sidhnt](https://linkedin.com/in/sidhnt)
 - GitHub: [github.com/beepsid](https://github.com/beepsid)

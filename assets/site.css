@@ -34,7 +34,6 @@ small, .small { font-size: 12px; }
 .navbar-default .navbar-nav > li > a, .navbar-default .navbar-nav > li > a:hover, .navbar-default .navbar-nav > li > a:focus { color: var(--ink); border-color: var(--ink); }
 .navbar-default .navbar-toggle .icon-bar { background-color: var(--ink); }
 .theme-toggle { background: none; border: 0; color: var(--ink); font-size: 16px; line-height: 20px; padding: 10px 20px; }
-.navbar-inverse .theme-toggle { color: #fff; }
 .home .navbar { position: absolute; }
 @media (min-width: 768px) {
   .theme-toggle { padding: 0 15px; }
@@ -63,7 +62,8 @@ small, .small { font-size: 12px; }
 
 /* Home */
 .hero-tagline { font-size: 16px; font-weight: 700; }
-@media (max-width: 600px) { .hero-full-container h1 { font-size: 40px; } }
+@media (max-width: 600px) { .hero-full-container h1 { font-size: 40px; min-height: 3.3em; } } /* room for a typed line that wraps, so nothing jumps */
+@media (max-width: 360px) { .hero-full-container h1 { font-size: 34px; } }
 .home .footer-container { padding-bottom: 20px; }
 .intro { max-width: 640px; margin: 0 auto; }
 .intro p { font-size: 15px; line-height: 28px; margin-bottom: 25px; }
@@ -73,6 +73,13 @@ small, .small { font-size: 12px; }
 .activity a { font-weight: 700; }
 .activity-meta { color: var(--ink); float: right; font-size: 12px; }
 @media (max-width: 600px) { .activity-meta { display: block; float: none; } }
+
+/* Star flight: scrolling flies through the stars, past the astronaut (see site.js) */
+.flight.on { height: 230vh; }
+.flight .hero-full-container { background: var(--bg); overflow: hidden; position: sticky; top: 0; }
+#stars, .astronaut { height: 100%; left: 0; position: absolute; top: 0; width: 100%; }
+.flight.on .astronaut { will-change: transform; }
+.flight .container { position: relative; }
 
 /* Project and certificate cards */
 .project-grid { display: grid; gap: 0 30px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -159,6 +166,10 @@ small, .small { font-size: 12px; }
 @media (min-width: 993px) { .black-image-project-hover img[src*="flavia"]:not(:hover) { filter: grayscale(100%); } }
 
 /* Readable text on the Home photo: a soft dark glow behind the letters only, the astronaut stays as it is */
-.white-text-container h1, .white-text-container p { text-shadow: 0 0 3px #000, 0 0 10px #000, 0 0 22px #000; }
-.navbar-inverse .navbar-nav > li > a { color: #fff; }
+.white-text-container h1, .white-text-container p { color: var(--ink); text-shadow: 0 0 3px var(--bg), 0 0 10px var(--bg), 0 0 22px var(--bg); }
+.navbar-inverse .navbar-nav > li > a, .navbar-inverse .navbar-nav > li > a:hover, .navbar-inverse .navbar-nav > li > a:focus { border-color: var(--ink); color: var(--ink); }
+.navbar-inverse .navbar-toggle .icon-bar { background-color: var(--ink); }
+.navbar-inverse .navbar-toggle, .navbar-inverse .navbar-toggle:hover, .navbar-inverse .navbar-toggle:focus { background-color: var(--bg); }
+@media (max-width: 768px) { .navbar-inverse .navbar-collapse { background-color: var(--bg); } }
 .dark .card-tile { border: 1px solid var(--grey); } /* black tile on a black page needs an edge */
+.white-text-container .hero-tagline { text-shadow: 0 0 2px var(--bg), 0 0 3px var(--bg), 0 0 4px var(--bg), 0 0 6px var(--bg), 0 0 8px var(--bg), 0 0 12px var(--bg), 0 0 16px var(--bg); }

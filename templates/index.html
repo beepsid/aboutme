@@ -3,7 +3,10 @@
 {% block body_class %}minimal home{% endblock %}
 {% block nav_class %}navbar-inverse{% endblock %}
 {% block content %}
-<div class="hero-full-container background-image-container white-text-container" style="background-image: url('{{ root }}assets/images/space.jpg')">
+<div class="flight" id="flight">
+<div class="hero-full-container white-text-container">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="astronaut background-image-container" style="background-image: url('{{ root }}assets/images/astronaut.webp')"></div>
   <div class="container">
     <div class="hero-full-wrapper">
       <div class="text-content">
@@ -19,6 +22,7 @@
       </div>
     </div>
   </div>
+</div>
 </div>
 
 <div class="section-container">
@@ -42,6 +46,6 @@
 {% endblock %}
 {% block scripts %}
 <script>
-  document.addEventListener("DOMContentLoaded", function () { type(); movingBackgroundImage(); });
+  document.addEventListener("DOMContentLoaded", function () { type(); });
 </script>
 {% endblock %}

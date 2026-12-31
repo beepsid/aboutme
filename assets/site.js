@@ -3,10 +3,109 @@
   var byId = function (id) { return document.getElementById(id); };
 
   // Dark mode, remembered on this device
-  byId("theme-toggle").addEventListener("click", function () {
+  var toggle = byId("theme-toggle"); // Home has no button, it is always dark
+  if (toggle) toggle.addEventListener("click", function () {
     var dark = document.documentElement.classList.toggle("dark");
     try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
   });
+
+  // Home: fly through the stars while scrolling
+  var flight = byId("flight");
+  if (flight) {
+    var canvas = byId("stars");
+    var ctx = canvas.getContext("2d");
+    var astronaut = flight.querySelector(".astronaut");
+    var words = flight.querySelector(".text-content");
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var stars = [];
+    var width, height, running = false, last = 0;
+    var progress = 0;            // 0 at the top, 1 when the flight ends
+    var mouse = { x: 0, y: 0 };  // -0.5 to 0.5
+    var look = { x: 0, y: 0 };   // follows the mouse smoothly
+    var drift = 0, travel = 0;
+
+    var resize = function () {
+      var ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      var wanted = Math.round(Math.min(3200, Math.max(1100, width * height / 330)));
+      while (stars.length < wanted) stars.push({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() });
+      stars.length = wanted;
+    };
+
+    var draw = function (speed) {
+      var size = Math.max(width, height) * 0.6;
+      var cx = width / 2 - look.x * 40;
+      var cy = height * (0.32 + 0.18 * progress) - look.y * 40;
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = ctx.strokeStyle = "#fff";
+      stars.forEach(function (star) {
+        var z = (star.z - travel) % 1;
+        if (z < 0) z += 1;                       // passed us: start again far away
+        z += 0.03;
+        var x = cx + star.x * size / z * 0.9;
+        var y = cy + star.y * size / z * 0.9;
+        if (x < -50 || x > width + 50 || y < -50 || y > height + 50) return;
+        var near = 1.03 - z;
+        var radius = 0.45 + near * near * 1.5;
+        ctx.globalAlpha = Math.min(1, near * 5) * (0.45 + near * 0.55);
+        var tail = z + Math.min(0.12, Math.abs(speed) * 2.5);
+        var tx = cx + star.x * size / tail * 0.9;
+        var ty = cy + star.y * size / tail * 0.9;
+        if (Math.abs(tx - x) + Math.abs(ty - y) > 3) {
+          ctx.lineWidth = radius * 1.4;
+          ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
+        } else if (radius < 0.9) {
+          ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);  // tiny, so a square is faster and looks the same
+        } else {
+          ctx.beginPath(); ctx.arc(x, y, radius, 0, 7); ctx.fill();
+        }
+      });
+    };
+
+    var frame = function (now) {
+      if (!running) return;
+      var dt = Math.min(50, now - last) / 1000;
+      last = now;
+      var ease = 1 - Math.exp(-dt * 7);
+      var room = flight.offsetHeight - window.innerHeight;
+      var target = Math.min(1, Math.max(0, -flight.getBoundingClientRect().top / room));
+      progress += (target - progress) * ease;
+      look.x += (mouse.x - look.x) * ease;
+      look.y += (mouse.y - look.y) * ease;
+      drift += dt * 0.006;
+      var before = travel;
+      travel = drift + progress * 1.6;
+      draw(travel - before);
+      // The astronaut is close, so it grows and sinks past us while the stars open up
+      var fall = progress * progress;
+      astronaut.style.transform = "translate3d(" + look.x * 14 + "px," + (look.y * 14 + fall * height * 1.15) + "px,0) scale(" + (1.02 + progress * 0.45) + ")";
+      words.style.opacity = Math.max(0, 1 - progress * 3);
+      requestAnimationFrame(frame);
+    };
+
+    resize();
+    window.addEventListener("resize", function () { resize(); if (still) draw(0); });
+    if (still) {
+      draw(0);
+    } else {
+      flight.classList.add("on");
+      flight.addEventListener("pointermove", function (event) {
+        if (event.pointerType !== "mouse") return;
+        mouse.x = event.clientX / width - 0.5;
+        mouse.y = event.clientY / height - 0.5;
+      });
+      // Only runs while the sky is on screen
+      new IntersectionObserver(function (entries) {
+        var seen = entries[entries.length - 1].isIntersecting;
+        if (seen && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+        if (!seen) running = false;
+      }).observe(flight);
+    }
+  }
 
   // Works: filter by skill
   var filters = byId("filters");

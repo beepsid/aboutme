@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"{% if path == "index.html" %} class="dark"{% endif %}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -46,7 +46,9 @@
           <li><a href="{{ root }}{{ item.file }}"{% if item.file == active %} class="active"{% endif %}>{{ "%02d"|format(loop.index) }} : {{ item.label }}</a></li>
           {% endfor %}
         </ul>
+{% if path != "index.html" %}
         <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark mode"><i class="fa fa-adjust" aria-hidden="true"></i></button>
+{% endif %}
       </div>
     </div>
   </nav>
